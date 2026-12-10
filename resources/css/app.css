@@ -4,6 +4,9 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-forest-700: #1F4D3A;
+    --color-forest-50: #EAF2EE;
+    --color-summit: #E8702A;
+    --color-stone-bg: #F7F5F0;
 }

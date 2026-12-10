@@ -1,58 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Open Trip Mendaki
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen open trip pendakian gunung berbasis Laravel. Pengelola dapat mengelola gunung, trip, alat, booking, pembayaran, sewa alat, pembatalan, dan melihat laporan. Pendaki dapat menjelajah katalog, booking trip, mengunggah bukti pembayaran, dan menyewa alat pendakian.
 
-## About Laravel
+Live: https://&lt;nama-service&gt;.onrender.com _(diisi setelah deploy — Fase 10)_
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Anggota dan Pembagian Peran
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Nama | NIM | Peran | Master / Transaksi | Bagian yang Dikerjakan |
+|---|---|---|---|---|
+| _(nama kamu)_ | _(NIM)_ | Mengerjakan seluruh bagian (individu) | M1 M2 M3, T1 sampai T5 | Semua lapisan: migration, model, controller, view, test, Docker, deploy |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ERD
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+![ERD](docs/erd.png)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+> ERD dibuat di [dbdiagram.io](https://dbdiagram.io) menggunakan DBML dari brief 10.2. Export PNG ke `docs/erd.png`.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Matriks Hak Akses
+
+| Halaman / Aksi | Guest | Pendaki | Pengelola |
+|---|---|---|---|
+| `/` Beranda | ✅ | ✅ | ✅ |
+| `/trips` Katalog trip | ✅ | ✅ | ✅ |
+| `/trips/{trip}` Detail trip | ✅ | ✅ | ✅ |
+| `/gunung` Daftar gunung | ✅ | ✅ | ✅ |
+| `/alat` Katalog alat | ✅ | ✅ | ✅ |
+| `/login`, `/register` | ✅ | ✅ | ✅ |
+| `/pendaki/dashboard` | ❌ → login | ✅ | ❌ 403 |
+| `/pendaki/bookings` Booking saya | ❌ → login | ✅ | ❌ 403 |
+| `/pendaki/rentals` Sewa saya | ❌ → login | ✅ | ❌ 403 |
+| `/pengelola/dashboard` | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/mountains` CRUD gunung | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/trips` CRUD trip | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/gears` CRUD alat | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/bookings` Semua booking | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/payments` Verifikasi bayar | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/rentals` Kelola sewa | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/cancellations` Pembatalan | ❌ → login | ❌ 403 | ✅ |
+| `/pengelola/reports` Laporan | ❌ → login | ❌ 403 | ✅ |
+
+---
+
+## Data Master dan Transaksi
+
+### Master (M)
+
+| Kode | Nama | Siapa Kelola |
+|---|---|---|
+| M1 | Gunung | Pengelola |
+| M2 | Trip | Pengelola |
+| M3 | Alat Pendakian | Pengelola |
+
+### Transaksi (T)
+
+| Kode | Nama | Aktor |
+|---|---|---|
+| T1 | Booking Trip | Pendaki membuat, Pengelola lihat |
+| T2 | Pembayaran & Verifikasi | Pendaki upload, Pengelola verifikasi |
+| T3 | Sewa Alat | Pendaki ajukan, Pengelola setujui/tolak |
+| T4 | Pengembalian Alat | Pengelola catat |
+| T5 | Pembatalan Booking | Pendaki ajukan, Pengelola proses |
+
+---
+
+## Instalasi Lokal
+
+**Syarat:** PHP 8.3+, Composer, Node 20+, PostgreSQL 16
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repo
+git clone <url-repo> open-trip
+cd open-trip
 
-php artisan boost:install
+# 2. Install dependencies
+composer install
+npm install
+
+# 3. Konfigurasi env
+cp .env.example .env
+# Isi: DB_HOST, DB_PORT, DB_DATABASE=open_trip, DB_USERNAME, DB_PASSWORD
+php artisan key:generate
+
+# 4. Buat database lalu migrate
+createdb open_trip   # atau lewat pgAdmin
+php artisan migrate:fresh --seed
+
+# 5. Link storage
+php artisan storage:link
+
+# 6. Build assets dan jalankan
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka [http://localhost:8000](http://localhost:8000)
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Menjalankan dengan Docker
 
-## Code of Conduct
+_(Diisi setelah Fase 8)_
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+docker compose up -d
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Akun Seeder
 
-## License
+| Peran | Email | Password |
+|---|---|---|
+| Pengelola | pengelola@opentrip.test | password |
+| Pendaki | pendaki@opentrip.test | password |
+| Pendaki | pendaki2@opentrip.test | password |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Menjalankan Test
+
+```bash
+# Butuh database open_trip_test (atau gunakan SQLite in-memory bawaan)
+php artisan test
+
+# Jalankan satu test saja
+php artisan test --filter=BookingTest
+```
+
+---
+
+## Screenshots
+
+Screenshots tersimpan di `docs/screens/`. Ambil dari:
+- Halaman katalog trip (`/trips`)
+- Form booking (`/pendaki/bookings/create`)
+- Antrean verifikasi pembayaran (`/pengelola/payments`)
+- Laporan bulanan (`/pengelola/reports`)
