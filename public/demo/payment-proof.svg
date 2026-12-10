@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Bukti transfer demo</title>
+  <desc id="description">Ilustrasi bukti transfer untuk data demonstrasi Open Trip Mendaki.</desc>
+  <rect width="640" height="420" rx="24" fill="#f3f7f4"/>
+  <rect x="40" y="40" width="560" height="340" rx="18" fill="#fff" stroke="#d7e4dc" stroke-width="2"/>
+  <text x="80" y="108" fill="#195b43" font-family="Arial, sans-serif" font-size="26" font-weight="700">BUKTI TRANSFER (DEMO)</text>
+  <text x="80" y="166" fill="#66736c" font-family="Arial, sans-serif" font-size="18">Open Trip Mendaki</text>
+  <text x="80" y="228" fill="#27352d" font-family="Arial, sans-serif" font-size="18">Status: Menunggu verifikasi</text>
+  <text x="80" y="272" fill="#27352d" font-family="Arial, sans-serif" font-size="18">Data contoh untuk keperluan presentasi.</text>
+  <text x="80" y="332" fill="#85928a" font-family="Arial, sans-serif" font-size="14">Bukan bukti transaksi sungguhan</text>
+</svg>
