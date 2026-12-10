@@ -1,0 +1,7 @@
+<x-form.input name="name" label="Nama Gunung" value="{{ old('name',$mountain->name??'') }}" required />
+<x-form.input name="province" label="Provinsi" value="{{ old('province',$mountain->province??'') }}" required />
+<x-form.input name="regency" label="Kabupaten/Kota" value="{{ old('regency',$mountain->regency??'') }}" />
+<x-form.input name="elevation_masl" label="Ketinggian (mdpl)" type="number" value="{{ old('elevation_masl',$mountain->elevation_masl??'') }}" required />
+<x-form.input name="basecamp" label="Basecamp" value="{{ old('basecamp',$mountain->basecamp??'') }}" />
+<div><label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+<textarea name="description" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">{{ old('description',$mountain->description??'') }}</textarea></div>

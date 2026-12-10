@@ -4,6 +4,189 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-forest-700: #1F4D3A;
+    --color-forest-800: #193D2F;
+    --color-forest-900: #102D22;
+    --color-forest-100: #DCEAE1;
+    --color-forest-50: #EAF2EE;
+    --color-summit: #E8702A;
+    --color-summit-soft: #FFF1E7;
+    --color-stone-bg: #F7F5F0;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        color: #23332B;
+        background:
+            radial-gradient(900px 420px at 8% -10%, rgb(220 234 225 / 55%), transparent 72%),
+            var(--color-stone-bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        color: #fff;
+        background: var(--color-forest-700);
+    }
+
+    :focus-visible {
+        outline: 3px solid rgb(232 112 42 / 65%);
+        outline-offset: 3px;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']),
+    select,
+    textarea {
+        min-height: 2.75rem;
+        border-color: #D8E0DA;
+        border-radius: 0.8rem;
+        background-color: #fff;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--color-forest-700);
+        box-shadow: 0 0 0 4px rgb(31 77 58 / 10%);
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: var(--color-forest-700);
+    }
+
+    button {
+        min-height: 2.75rem;
+        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    button:active {
+        transform: translateY(1px);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .app-card {
+        border: 1px solid rgb(31 77 58 / 9%);
+        border-radius: 1.25rem;
+        background: rgb(255 255 255 / 94%);
+        box-shadow: 0 12px 30px rgb(28 52 39 / 6%);
+    }
+
+    .app-card--interactive {
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .app-card--interactive:hover {
+        transform: translateY(-2px);
+        border-color: rgb(31 77 58 / 18%);
+        box-shadow: 0 18px 38px rgb(28 52 39 / 10%);
+    }
+
+    .app-page-title {
+        color: var(--color-forest-800);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+    }
+
+    .app-section-title {
+        color: var(--color-forest-800);
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
+
+    .app-eyebrow {
+        color: var(--color-summit);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .app-nav-link {
+        display: inline-flex;
+        min-height: 2.5rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        padding: 0.5rem 0.7rem;
+        color: #46564C;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .app-nav-link:hover,
+    .app-nav-link.is-active {
+        color: var(--color-forest-800);
+        background: var(--color-forest-50);
+    }
+
+    .app-dropdown-link,
+    .app-mobile-link {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        border-radius: 0.75rem;
+        padding: 0.65rem 0.8rem;
+        color: #46564C;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .app-dropdown-link:hover,
+    .app-mobile-link:hover {
+        color: var(--color-forest-800);
+        background: var(--color-forest-50);
+    }
+
+    .app-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
+    }
+
+    .app-table thead th {
+        color: var(--color-forest-800);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .app-table tbody tr {
+        transition: background-color 140ms ease;
+    }
+
+    .app-table tbody tr:hover {
+        background: #F7FAF7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }

@@ -1,58 +1,141 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Open Trip Mendaki
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Prototype aplikasi web Laravel untuk mengelola trip pendakian, booking peserta, pembayaran, penyewaan alat, pengembalian, dan pembatalan. Project ini dibuat untuk demonstrasi/UAS; akun dan transaksi seeder adalah data palsu, bukan layanan pemesanan atau pembayaran sungguhan.
 
-## About Laravel
+**Status:** Fase 1-8 sudah dibangun dan diuji lokal (Docker health, migrasi, seeder, dan test suite). Finalisasi GitHub Fase 9 masih berlangsung.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Pembagian kontribusi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Anggota | Peran | Master / Transaksi | Bagian yang dikerjakan |
+|---|---|---|---|
+| Anggota 1 | Ketua | M1, T1 | Repository, autentikasi, RBAC, seeder akun |
+| Anggota 2 | Anggota | M2, T2 | Layout Blade, halaman Guest, dashboard |
+| Anggota 3 | Anggota | M3, T3 | Pengujian, README, ERD, Docker (opsional) |
+| Anggota 4 | Anggota | T4, T5 | Laporan Query Builder, review pull request |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sesuaikan format kontribusi dengan ketentuan dosen sebelum pengumpulan.
 
-## Learning Laravel
+## ERD
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+![Diagram ERD Open Trip Mendaki](docs/erd.png)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Sumber diagram: [docs/erd.mmd](docs/erd.mmd) (Mermaid) dan [docs/erd.dbml](docs/erd.dbml) (DBML).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tangkapan layar
 
-## Agentic Development
+- [Katalog trip](docs/screens/trips-catalog.png)
+- [Dashboard Pendaki](docs/screens/pendaki-dashboard.png)
+- [Form booking](docs/screens/booking-form.png)
+- [Dashboard Pengelola](docs/screens/pengelola-dashboard.png)
+- [Antrean verifikasi pembayaran](docs/screens/payment-verification.png)
+- [Laporan](docs/screens/reports.png)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Hak akses
 
-```bash
-composer require laravel/boost --dev
+| Fitur | Guest | Pendaki | Pengelola |
+|---|---:|---:|---:|
+| Katalog trip, gunung, dan alat | Lihat | Lihat | Lihat |
+| Booking dan pembayaran | - | Booking milik sendiri | Verifikasi |
+| Penyewaan dan pengembalian alat | - | Ajukan/sewa milik sendiri | Setujui, tolak, catat kembali |
+| Pembatalan | - | Ajukan pembatalan booking sendiri | Setujui atau tolak |
+| Data master (gunung, trip, alat) | - | - | CRUD |
+| Dashboard dan laporan | - | Dashboard sendiri | Dashboard dan rekap |
 
-php artisan boost:install
+## Fitur utama
+
+- **M1 Gunung**, **M2 Trip**, dan **M3 Alat**: CRUD terproteksi peran, pencarian/filter, serta proteksi penghapusan data yang sudah dipakai.
+- **T1 Booking**: data booking dan peserta dibuat dalam transaksi; kapasitas trip dikunci dan diperbarui bersama.
+- **T2 Pembayaran**: unggah bukti pembayaran, antrean verifikasi, dan perubahan status booking setelah keputusan pengelola.
+- **T3 Sewa alat**: stok baru berkurang setelah pengelola menyetujui; permohonan ditolak jika stok tidak mencukupi.
+- **T4 Pengembalian**: stok kembali setelah dicatat; sistem menghitung keterlambatan dan total denda.
+- **T5 Pembatalan**: refund dihitung dari pembayaran diterima dan jarak hari keberangkatan; kuota dilepas saat disetujui.
+- Dashboard ringkas dan laporan Query Builder: pendapatan per gunung, okupansi trip, serta alat terlaris.
+
+## Teknologi
+
+- PHP 8.3+ untuk runtime; PHP 8.4+ untuk dependency development lokal dan pengujian
+- Laravel 13, Composer
+- PostgreSQL 16 (constraint migration dan test menggunakan PostgreSQL)
+- Node.js 20+, npm, Vite, Tailwind CSS, Alpine.js
+
+## Instalasi lokal
+
+1. Siapkan PostgreSQL dan buat database `open_trip` serta `open_trip_test`.
+2. Salin `.env.example` menjadi `.env`, lalu isi koneksi PostgreSQL lokal pada `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
+3. Jalankan:
+
+   ```powershell
+   composer install
+   php artisan key:generate
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   npm install
+   npm run build
+   php artisan serve
+   ```
+
+4. Buka `http://127.0.0.1:8000`.
+
+> `php artisan migrate:fresh --seed` menghapus tabel aplikasi sebelum membuat ulang skema dan data demo. Gunakan hanya pada database lokal yang memang disiapkan untuk project ini.
+
+## Menjalankan dengan Docker
+
+Alternatif ini menjalankan Laravel, Nginx, PHP-FPM, dan PostgreSQL 16 melalui Docker Compose.
+
+1. Salin template konfigurasi dan buat application key:
+
+   ```powershell
+   Copy-Item .env.docker.example .env.docker
+   php artisan key:generate --show
+   ```
+
+   Salin nilai `base64:...` yang ditampilkan ke `APP_KEY` di `.env.docker`. File `.env.docker` diabaikan Git; jangan commit atau membagikan file ini.
+
+2. Build dan jalankan stack:
+
+   ```powershell
+   docker compose up --build -d
+   docker compose logs -f app
+   ```
+
+   Container menjalankan migrasi dan seeder demo saat startup. Setelah log menunjukkan server siap, buka `http://localhost:8080`.
+
+3. Untuk menghentikan stack:
+
+   ```powershell
+   docker compose down
+   ```
+
+   Perintah tersebut mempertahankan data database. `docker compose down -v` juga menghapus volume database dan seluruh datanya.
+
+`DB_PASSWORD` bawaan pada template hanya untuk demo lokal (`local-dev-only`); ganti kredensial sebelum membuka layanan ke jaringan.
+
+### Pemecahan masalah Docker
+
+- **Entrypoint tidak ditemukan:** pastikan `docker/entrypoint.sh` berakhiran LF, lalu jalankan `docker compose build --no-cache`.
+- **Halaman tanpa CSS:** cek keberhasilan build dan keberadaan `public/build/manifest.json` dengan `docker compose exec app ls public/build`.
+- **419 saat login lokal:** pastikan `SESSION_SECURE_COOKIE=false` pada `.env.docker`.
+- **`could not find driver`:** pastikan image dibangun dengan ekstensi `pdo_pgsql`.
+- **Bukti pembayaran 404:** entrypoint membuat symbolic link storage; periksa log startup dan `php artisan storage:link`.
+
+## Akun demo
+
+| Peran | Email | Password |
+|---|---|---|
+| Pengelola | `pengelola@opentrip.test` | `password` |
+| Pendaki | `pendaki@opentrip.test` | `password` |
+| Pendaki | `pendaki2@opentrip.test` | `password` |
+
+Data transaksi memakai bukti pembayaran ilustrasi; jangan gunakan kredensial atau data pembayaran sungguhan.
+
+## Menjalankan test
+
+Test fitur memakai PostgreSQL database terpisah bernama `open_trip_test`. Pastikan database dan nilai koneksi pada `.env` dapat diakses, lalu jalankan:
+
+```powershell
+php artisan test
+vendor/bin/pint --test
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+GitHub Actions menjalankan formatting, test, dan build asset menggunakan PostgreSQL 16.
