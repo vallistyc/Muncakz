@@ -53,7 +53,8 @@ Sumber diagram: [docs/erd.mmd](docs/erd.mmd) (Mermaid) dan [docs/erd.dbml](docs/
 
 ## Teknologi
 
-- PHP 8.3+, Laravel 13, Composer
+- PHP 8.3+ untuk runtime; PHP 8.4+ untuk dependency development lokal dan pengujian
+- Laravel 13, Composer
 - PostgreSQL 16 (constraint migration dan test menggunakan PostgreSQL)
 - Node.js 20+, npm, Vite, Tailwind CSS, Alpine.js
 

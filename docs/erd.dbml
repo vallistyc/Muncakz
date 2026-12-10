@@ -1,0 +1,163 @@
+// Open Trip Mendaki — DBML untuk dbdiagram.io
+// Paste file ini ke https://dbdiagram.io, lalu Export PNG ke docs/erd.png
+
+Table roles {
+  id          bigint [pk, increment]
+  name        varchar(30) [unique, note: 'pengelola | pendaki']
+  label       varchar(50)
+  created_at  timestamp
+  updated_at  timestamp
+}
+
+Table users {
+  id                bigint [pk, increment]
+  name              varchar(100)
+  email             varchar(150) [unique]
+  phone             varchar(20)
+  email_verified_at timestamp [null]
+  password          varchar
+  remember_token    varchar(100) [null]
+  role_id           bigint [ref: > roles.id]
+  created_at        timestamp
+  updated_at        timestamp
+}
+
+Table mountains {
+  id              bigint [pk, increment]
+  name            varchar(100) [unique]
+  province        varchar(100)
+  regency         varchar(100) [null]
+  elevation_masl  smallint
+  basecamp        varchar(150) [null]
+  description     text [null]
+  created_at      timestamp
+  updated_at      timestamp
+}
+
+Table trips {
+  id              bigint [pk, increment]
+  mountain_id     bigint [ref: > mountains.id]
+  title           varchar(150)
+  departure_date  date
+  return_date     date
+  meeting_point   varchar(150)
+  price           integer
+  quota           smallint
+  booked_count    smallint [default: 0]
+  difficulty      varchar(20) [note: 'pemula | menengah | sulit']
+  description     text [null]
+  status          varchar(20) [note: 'buka | penuh | ditutup | selesai']
+  created_at      timestamp
+  updated_at      timestamp
+}
+
+Table bookings {
+  id                  bigint [pk, increment]
+  code                varchar(20) [unique]
+  user_id             bigint [ref: > users.id]
+  trip_id             bigint [ref: > trips.id]
+  participants_count  smallint
+  price_per_person    integer
+  total_price         integer
+  contact_phone       varchar(20)
+  notes               text [null]
+  status              varchar(30) [note: 'menunggu_pembayaran | menunggu_verifikasi | terkonfirmasi | dibatalkan']
+  created_at          timestamp
+  updated_at          timestamp
+}
+
+Table booking_participants {
+  id                bigint [pk, increment]
+  booking_id        bigint [ref: > bookings.id]
+  name              varchar(100)
+  gender            varchar(1) [note: 'L | P']
+  birth_date        date
+  phone             varchar(20)
+  emergency_contact varchar(100)
+  created_at        timestamp
+  updated_at        timestamp
+}
+
+Table payments {
+  id           bigint [pk, increment]
+  booking_id   bigint [ref: > bookings.id]
+  user_id      bigint [ref: > users.id, note: 'pengunggah']
+  amount       integer
+  paid_at      timestamp
+  proof_path   varchar(255)
+  status       varchar(20) [note: 'menunggu | diterima | ditolak']
+  verified_by  bigint [ref: > users.id, null, note: 'pengelola yang verifikasi']
+  verified_at  timestamp [null]
+  note         varchar(255) [null]
+  created_at   timestamp
+  updated_at   timestamp
+}
+
+Table gears {
+  id            bigint [pk, increment]
+  name          varchar(100) [unique]
+  category      varchar(50)
+  price_per_day integer
+  stock         integer
+  description   text [null]
+  created_at    timestamp
+  updated_at    timestamp
+}
+
+Table rentals {
+  id          bigint [pk, increment]
+  code        varchar(20) [unique]
+  user_id     bigint [ref: > users.id]
+  start_date  date
+  end_date    date
+  days        smallint
+  total_price integer
+  status      varchar(20) [note: 'diajukan | disetujui | ditolak | dikembalikan']
+  approved_by bigint [ref: > users.id, null]
+  approved_at timestamp [null]
+  note        varchar(255) [null]
+  created_at  timestamp
+  updated_at  timestamp
+}
+
+Table rental_items {
+  id            bigint [pk, increment]
+  rental_id     bigint [ref: > rentals.id]
+  gear_id       bigint [ref: > gears.id]
+  qty           smallint
+  price_per_day integer
+  subtotal      integer
+  created_at    timestamp
+  updated_at    timestamp
+}
+
+Table gear_returns {
+  id          bigint [pk, increment]
+  rental_id   bigint [unique, ref: > rentals.id]
+  received_by bigint [ref: > users.id]
+  returned_at date
+  late_days   smallint [default: 0]
+  condition   varchar(20)
+  damage_fee  integer [default: 0]
+  late_fee    integer [default: 0]
+  fine_amount integer [default: 0]
+  note        varchar(255) [null]
+  created_at  timestamp
+  updated_at  timestamp
+}
+
+Table cancellations {
+  id             bigint [pk, increment]
+  booking_id     bigint [unique, ref: > bookings.id]
+  user_id        bigint [ref: > users.id, note: 'pengaju']
+  reason         text
+  days_before    integer
+  refund_percent tinyint
+  refund_amount  integer
+  status         varchar(20) [note: 'diajukan | disetujui | ditolak']
+  processed_by   bigint [ref: > users.id, null]
+  processed_at   timestamp [null]
+  note           varchar(255) [null]
+  created_at     timestamp
+  updated_at     timestamp
+}
