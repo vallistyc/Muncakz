@@ -4,14 +4,14 @@ Prototype aplikasi web Laravel untuk mengelola trip pendakian, booking peserta, 
 
 **Status:** Fase 1-8 sudah dibangun dan diuji lokal (Docker health, migrasi, seeder, dan test suite). Finalisasi GitHub Fase 9 masih berlangsung.
 
-## Anggota dan pembagian peran
+## Pembagian kontribusi
 
-| Nama | NIM | Peran | Master / Transaksi | Bagian yang dikerjakan |
-|---|---|---|---|---|
-| Ivaldhio Hadi Setyasa | 434251121 | Ketua | M1, T1 | Repository, autentikasi, RBAC, seeder akun |
-| Muhammad Rayhan Argenza | 434251129 | Anggota | M2, T2 | Layout Blade, halaman Guest, dashboard |
-| Rivaldy Excel Putra Aditya | 434251140 | Anggota | M3, T3 | Pengujian, README, ERD, Docker (opsional) |
-| Davientyo Arifius Putra | 434251115 | Anggota | T4, T5 | Laporan Query Builder, review pull request |
+| Anggota | Peran | Master / Transaksi | Bagian yang dikerjakan |
+|---|---|---|---|
+| Anggota 1 | Ketua | M1, T1 | Repository, autentikasi, RBAC, seeder akun |
+| Anggota 2 | Anggota | M2, T2 | Layout Blade, halaman Guest, dashboard |
+| Anggota 3 | Anggota | M3, T3 | Pengujian, README, ERD, Docker (opsional) |
+| Anggota 4 | Anggota | T4, T5 | Laporan Query Builder, review pull request |
 
 Sesuaikan format kontribusi dengan ketentuan dosen sebelum pengumpulan.
 
