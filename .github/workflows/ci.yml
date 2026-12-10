@@ -1,0 +1,59 @@
+name: Laravel CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: opentrip_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: opentrip_test
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Laravel environment
+        run: cp .env.example .env
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pgsql, pdo_pgsql
+          coverage: none
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Generate application key
+        run: php artisan key:generate
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Build assets
+        run: npm run build
+      - name: Check formatting
+        run: vendor/bin/pint --test
+      - name: Run feature and unit tests
+        run: php artisan test

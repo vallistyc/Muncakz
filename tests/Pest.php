@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,8 +17,23 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
+
+beforeEach(function (): void {
+    Role::firstOrCreate(['name' => Role::PENGELOLA], ['label' => 'Pengelola']);
+    Role::firstOrCreate(['name' => Role::PENDAKI], ['label' => 'Pendaki']);
+});
+
+function testUser(string $role): User
+{
+    $roleModel = Role::firstOrCreate(
+        ['name' => $role],
+        ['label' => ucfirst($role)]
+    );
+
+    return User::factory()->create(['role_id' => $roleModel->id]);
+}
 
 /*
 |--------------------------------------------------------------------------
